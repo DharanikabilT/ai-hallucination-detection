@@ -1,0 +1,36 @@
+# Core application and user interface
+streamlit>=1.40,<2.0
+
+# LLM API integration (Google Gemini; replace/add a provider SDK if using another LLM)
+google-genai>=1.0,<2.0
+
+# Data models and configuration
+pydantic>=2.8,<3.0
+python-dotenv>=1.0,<2.0
+
+# Text preprocessing and NLP
+spacy>=3.8,<4.0
+nltk>=3.9,<4.0
+
+# Embeddings, semantic matching, and NLI verification
+sentence-transformers>=3.0,<6.0
+transformers>=4.45,<5.0
+# PyTorch installation can vary by operating system and CPU/GPU.
+# If needed, install the suitable build from https://pytorch.org/get-started/locally/
+
+# Evidence retrieval and HTTP requests
+requests>=2.32,<3.0
+beautifulsoup4>=4.12,<5.0
+tenacity>=9.0,<10.0
+
+# Data processing, scoring, and visualisation
+numpy>=1.26,<3.0
+pandas>=2.2,<3.0
+scikit-learn>=1.5,<2.0
+plotly>=5.24,<7.0
+
+# Database
+SQLAlchemy>=2.0,<3.0
+
+# Testing
+pytest>=8.3,<9.0
