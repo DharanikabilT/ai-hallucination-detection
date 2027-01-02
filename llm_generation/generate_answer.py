@@ -1,3 +1,6 @@
+
+from llm_generation.save_answer import save_answer
+
 from datetime import datetime, timezone
 from llm_generation.api_manager import GeminiAPI
 
@@ -23,6 +26,13 @@ def generate_primary_answer(question):
         "generated_at": datetime.now(timezone.utc).isoformat()
     }
 
+
+    save_answer(
+        question=question.strip(),
+        answer=answer,
+        metadata={"model": llm.model}
+    )
+
     return result
 
 
@@ -34,17 +44,6 @@ if __name__ == "__main__":
     try:
         result = generate_primary_answer(user_question)
 
-        print("\nQUESTION:")
-        print(result["question"])
-
-        print("\nGENERATED ANSWER:")
-        print(result["primary_answer"])
-
-        print("\nMODEL:")
-        print(result["model"])
-
-        print("\nTIME:")
-        print(result["generated_at"])
 
     except Exception as error:
         print(f"Error: {error}")
